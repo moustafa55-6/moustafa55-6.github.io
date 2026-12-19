@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mostafa Alshikh Ali</title>
 <meta name="claude:search" content="Bilingual (English and Arabic) interactive portfolio of an AI student and web developer in Malaysia. Visitors explore a live neural-network background, type commands into a terminal, open 3D project cards for details, and find contact links. Dark and light themes with an amber accent. Also called a developer portfolio or personal website.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F5B83D'/%3E%3Ctext x='16' y='23' font-size='19' font-weight='700' text-anchor='middle' fill='%231A1200' font-family='monospace'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Portfolio of Mostafa Alshikh Ali: AI student at MMU Malaysia, web and no-code developer, founder of EDUBRIDGE.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mostafa Alshikh Ali | AI Student & Web Developer">
+<meta property="og:description" content="AI-powered web apps, rapid prototypes and study-in-Malaysia consulting. Explore my projects, try the terminal.">
+<meta property="og:url" content="https://moustafa55-6.github.io/">
+<meta property="og:image" content="https://moustafa55-6.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060810">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -39,11 +48,81 @@ header.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--b
 .btn-i:hover{border-color:var(--accent)}
 @media (max-width:760px){.nav nav{order:3;width:100%;margin:0}.tools{margin-inline-start:auto}}
 </style>
+<style>
+/* avatar */
+.av{--sz:64px;position:relative;width:var(--sz);height:var(--sz);flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#38BDF8);color:var(--accent-ink);font:700 calc(var(--sz)*.42) var(--mono);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--accent)}
+.av::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--accent) 60%,transparent);animation:spin 20s linear infinite}
+.av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+.who{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+/* welcome */
+#welcome{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;overflow:auto;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);transition:opacity .45s}
+#welcome.out{opacity:0;pointer-events:none}
+#welcome[hidden]{display:none}
+.wbox{position:relative;width:100%;max-width:580px;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,40px);box-shadow:0 50px 120px -30px rgba(0,0,0,.75),0 0 80px -20px rgba(var(--glow),.35);animation:wb .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wb{from{opacity:0;transform:translateY(30px) scale(.95)}}
+.wbox .av{--sz:72px;margin-bottom:22px}
+.wbox small{display:block;font:500 13px var(--mono);color:var(--accent);margin-bottom:8px}
+.wbox h2{font-size:clamp(30px,6vw,44px);letter-spacing:-.035em;margin-bottom:12px}
+.wbox>p{margin:0 0 22px;color:var(--muted)}
+.wtips{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.wtips li{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;animation:wb .6s cubic-bezier(.2,.8,.2,1) both}
+.wtips li:nth-child(1){animation-delay:.25s}.wtips li:nth-child(2){animation-delay:.35s}.wtips li:nth-child(3){animation-delay:.45s}.wtips li:nth-child(4){animation-delay:.55s}
+.wtips i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--glow),.14);color:var(--accent);font:700 14px var(--mono);font-style:normal;direction:ltr}
+.wtips b{display:block;font-size:15px;line-height:1.3}
+.wtips span{font-size:13.5px;color:var(--muted)}
+.wbtn{display:flex;gap:10px;flex-wrap:wrap}
+.wbtn .btn{cursor:pointer;font-family:var(--font)}
+/* generated covers */
+.cv{position:relative;overflow:hidden;background:var(--bg)}
+.cv svg,.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pc .cv{height:150px;margin:-26px -26px 6px;transform:translateZ(10px)}
+.pc.feat .cv{height:190px}
+.pc .cv svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pc:hover .cv svg{transform:scale(1.07)}
+#dCv .cv{height:200px}
+dialog{max-height:90vh;overflow:auto}
+/* services */
+.srv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.srv .card{position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.srv .card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.srv .card::after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(rgba(var(--glow),.22),transparent 70%)}
+.ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:rgba(var(--glow),.14);color:var(--accent);margin-bottom:18px}
+.ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.srv .card small{display:block;margin-top:14px;font:500 12px var(--mono);color:var(--code)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;margin-top:40px;counter-reset:st}
+.steps h3.st{grid-column:1/-1;font:500 13px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:18px}
+.step{position:relative;padding:20px 20px 4px;border-inline-start:1px solid var(--line)}
+.step::before{counter-increment:st;content:"0" counter(st);display:block;font:700 34px var(--mono);color:rgba(var(--glow),.5);margin-bottom:8px}
+.step b{display:block;font-size:18px;margin-bottom:4px}
+.step span{color:var(--muted);font-size:14.5px}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:20px;position:relative}
+.road::before{content:"";position:absolute;top:13px;inset-inline:16%;height:2px;background:linear-gradient(90deg,var(--accent),var(--line))}
+[dir="rtl"] .road::before{background:linear-gradient(270deg,var(--accent),var(--line))}
+.rd{position:relative;text-align:center;padding:0 12px}
+.rd i{display:block;width:28px;height:28px;border-radius:50%;margin:0 auto 14px;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 16px rgba(var(--glow),.6)}
+.rd:nth-child(n+2) i{border-color:var(--line);box-shadow:none}
+.rd b{display:block;font:700 15px var(--mono);color:var(--accent)}
+.rd span{font-size:14px;color:var(--muted)}
+@media (max-width:700px){.road{grid-template-columns:1fr;gap:20px}.road::before{display:none}.rd{text-align:start;display:flex;gap:14px;align-items:center}.rd i{margin:0;flex:none}}
+.pc .top em.wip{color:#22C55E;border-color:rgba(34,197,94,.45)}
+</style>
 <div id="progress"></div><div id="spot"></div>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wT" hidden>
+  <div class="wbox">
+    <span id="wAv"></span>
+    <small id="wK"></small>
+    <h2 id="wT"></h2>
+    <p id="wP"></p>
+    <ul class="wtips" id="wTips"></ul>
+    <div class="wbtn"><button class="btn p" id="wGo" type="button"></button><button class="btn g" id="wLang" type="button"></button></div>
+  </div>
+</div>
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top"><i>M</i><span>Mostafa<span style="color:var(--accent)">.</span></span></a>
   <nav id="nav"></nav>
-  <div class="tools"><button class="btn-i" id="langBtn" aria-label="Switch language"></button><button class="btn-i" id="themeBtn" aria-label="Switch theme"></button></div>
+  <div class="tools"><button class="btn-i" id="helpBtn" aria-label="Guide">?</button><button class="btn-i" id="langBtn" aria-label="Switch language"></button><button class="btn-i" id="themeBtn" aria-label="Switch theme"></button></div>
 </div></header>
 
 <style>
@@ -74,7 +153,7 @@ header.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--b
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="intro">
-      <span class="status"><b></b><span id="status"></span></span>
+      <div class="who"><span id="avH"></span><span class="status"><b></b><span id="status"></span></span></div>
       <h1 id="hName"></h1>
       <p class="type" aria-live="polite"><span>&gt;</span> <span id="typed" style="color:var(--ink)"></span><i></i></p>
       <p class="bio" id="hBio"></p>
@@ -163,6 +242,13 @@ section.s{position:relative;z-index:2;padding-block:80px}
     <div class="card rv"><h3 id="aT"></h3><p id="aP"></p><div class="vals" id="vals"></div></div>
     <div class="card edu rv" id="edu"></div>
   </div>
+  <div class="card rv" style="margin-top:20px"><h3 id="roadT"></h3><div class="road" id="road"></div></div>
+</div></section>
+
+<section class="s" id="services"><div class="wrap">
+  <div class="sh rv"><small>02 /</small><h2 id="t-srv"></h2><p id="srvSub"></p></div>
+  <div class="srv" id="srv"></div>
+  <div class="steps" id="steps"></div>
 </div></section>
 
 <style>
@@ -189,7 +275,7 @@ section.s{position:relative;z-index:2;padding-block:80px}
 @media (max-width:700px){.pc.feat{grid-column:auto}}
 </style>
 <section class="s" id="projects"><div class="wrap">
-  <div class="sh rv"><small>02 /</small><h2 id="t-projects"></h2><p id="pSub"></p></div>
+  <div class="sh rv"><small>03 /</small><h2 id="t-projects"></h2><p id="pSub"></p></div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -204,7 +290,7 @@ section.s{position:relative;z-index:2;padding-block:80px}
 .sk .tags span:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
 </style>
 <section class="s" id="skills"><div class="wrap">
-  <div class="sh rv"><small>03 /</small><h2 id="t-skills"></h2></div>
+  <div class="sh rv"><small>04 /</small><h2 id="t-skills"></h2></div>
   <div class="sk" id="sk"></div>
 </div></section>
 
@@ -226,7 +312,7 @@ section.s{position:relative;z-index:2;padding-block:80px}
 .cert i{flex:none;width:36px;height:36px;border-radius:11px;background:rgba(var(--glow),.15);color:var(--accent);display:grid;place-items:center;font-style:normal;font-weight:700}
 </style>
 <section class="s" id="experience"><div class="wrap">
-  <div class="sh rv"><small>04 /</small><h2 id="t-exp"></h2></div>
+  <div class="sh rv"><small>05 /</small><h2 id="t-exp"></h2></div>
   <div class="tl" id="tl"></div>
   <div class="certs" id="certs"></div>
 </div></section>
@@ -248,7 +334,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer kbd{font:500 12px var(--mono);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 </style>
 <section class="s" id="contact"><div class="wrap">
-  <div class="sh rv"><small>05 /</small><h2 id="t-contact"></h2></div>
+  <div class="sh rv"><small>06 /</small><h2 id="t-contact"></h2></div>
   <div class="cbox rv"><p class="big" id="cBig"></p><div class="ct" id="ct"></div></div>
 </div></section>
 </main>
@@ -270,7 +356,7 @@ dialog[open]{animation:dl .35s cubic-bezier(.2,.8,.2,1)}
 .db ul{margin:0 0 18px;padding-inline-start:20px;color:var(--muted)}
 .db .btn{margin-top:6px}
 </style>
-<dialog id="dlg" aria-labelledby="dT"><div class="dh"><div><small id="dC"></small><h3 id="dT"></h3></div><button class="dx" id="dX" aria-label="Close">✕</button></div><div class="db" id="dB"></div></dialog>
+<dialog id="dlg" aria-labelledby="dT"><div id="dCv"></div><div class="dh"><div><small id="dC"></small><h3 id="dT"></h3></div><button class="dx" id="dX" aria-label="Close">✕</button></div><div class="db" id="dB"></div></dialog>
 
 <script>
 /* ===== Edit here ===== */
@@ -278,6 +364,8 @@ var CONFIG={
   email:"",            // e.g. "you@gmail.com"  (shown only if filled)
   whatsapp:"",         // e.g. "+60123456789"   (shown only if filled)
   defaultLang:"en",    // "en" or "ar"
+  photo:"",            // your photo file next to index.html, e.g. "photo.jpg" (initials show if empty)
+  shots:false,         // true = use real screenshots from the "shots" folder, e.g. shots/examgenius-ai.jpg
   links:{
     linkedin:"https://www.linkedin.com/in/mostafa-alshikh-ali-aa359b36b",
     github:"https://github.com/moustafa55-6",
@@ -291,14 +379,26 @@ var CONFIG={
 /* ===================== */
 var D={
 en:{
- ui:{nav:["About","Projects","Skills","Experience","Contact"],status:"Open to internships from Sept 2027",
+ ui:{nav:["About","Services","Projects","Skills","Experience","Contact"],status:"Open to internships from Sept 2027",
   roles:["AI Student @ MMU","Web & No-Code Developer","Semantic Web Builder","Founder of EDUBRIDGE","Educational Consultant"],
   bio:"Third-year Artificial Intelligence student at Multimedia University (MMU), Malaysia. I build AI-powered web apps, rapid no-code prototypes and clean UI/UX landing pages, and I founded EDUBRIDGE to help international students study in Malaysia.",
   cta1:"Explore my work",cta2:"Let's talk",about:"About me",projects:"Featured projects",pSub:"Click any card to open the details.",skills:"Skills & tools",exp:"Experience & ventures",contact:"Contact",
   aT:"I build tools that make learning and daily life easier",aP:"I work where artificial intelligence meets practical web products: exam generators for students, a semantic-web medical app, assistive smart glasses for the visually impaired. Outside the lab I run EDUBRIDGE and take freelance jobs building fast, AI-assisted websites.",
   vals:[["Ship fast","Prototype in days, then refine"],["Real users","Students, patients, family"],["Bilingual","Arabic & English products"]],
   eduT:"Bachelor of Computer Science (Honours) in Artificial Intelligence",eduU:"Multimedia University (MMU), Melaka, Malaysia",eduL:"Degree progress",eduR:"Year 3 → 2028",
-  stats:[[3,"","year of AI degree"],[26,"+","partner universities"],[40,"","research papers reviewed"],[14,"","projects built"]],
+  stats:[[3,"","year of AI degree"],[26,"+","partner universities"],[40,"","research papers reviewed"],[15,"","projects & prototypes"]],
+  srvT:"What I do",srvSub:"Four ways I can help you.",
+  srv:[["AI-powered web apps","I build web apps where AI does the hard work: exam generators, diet assistants, medical tools.","Python · Flask · React · OpenAI","chip"],
+   ["No-code & fast prototypes","An idea becomes a clickable prototype in days. Test it before you spend months building.","Figma · Google Stitch · Canva","bolt"],
+   ["Landing pages & UI/UX","Clean, fast pages that explain your product clearly and work well on phones.","HTML · CSS · JavaScript","layout"],
+   ["Study in Malaysia","Help for international students: admission, housing and medical checks at 26+ universities.","EDUBRIDGE","cap"]],
+  stepsT:"How I work",
+  steps:[["Understand","We talk about who will use it and which problem it solves."],["Prototype","You get a clickable version in days, so you can react to something real."],["Build","I turn the best version into working code."],["Improve","Feedback, fixes and polish until it feels right."]],
+  roadT:"Where I'm heading",
+  road:[["Now","Year 3, Artificial Intelligence at MMU"],["Sept 2027","3-month AI / software engineering internship"],["2028","Graduation"]],
+  wK:"// welcome",wT:"Hi, I'm Mostafa.",wP:"I'm an AI student who builds web apps. This portfolio is interactive. Here is how to explore it:",
+  wTips:[[">_","Use the terminal","Type help, projects or contact."],["▣","Open a project card","See the details, tools and links."],["A/ع","Switch the language","English and Arabic, any time."],["◐","Change the theme","Dark or light, you choose."]],
+  wGo:"Enter the portfolio",wLang:"عربي",
   big:"Have an idea, a project or an internship? <em>Let's build it.</em>",foot:"© 2026 Mostafa Alshikh Ali · Melaka, Malaysia",egg:"Tip: press <kbd>/</kbd> to open the terminal",
   cats:{all:"All",ai:"AI & Web",sys:"Systems & Games",res:"Research & Design"},view:"View on GitHub",open:"Open details →",stack:"Stack",hl:"Highlights",feat:"Featured",
   hints:["help","whoami","projects","skills","contact"],
@@ -306,6 +406,7 @@ en:{
    who:"Mostafa Alshikh Ali — 3rd-year AI student at MMU Melaka. Builds AI web apps, founded EDUBRIDGE.",edu:"EDUBRIDGE helps international students get into 26+ Malaysian universities: admissions, housing, medical checks.",go:"Opening contact section…"}},
  projects:[
   {c:"ai",f:1,n:"ExamGenius AI",d:"Web platform that turns university lectures into practice exams and interactive study challenges.",t:["React","Tailwind","Flask","SQLite","OpenAI","Chart.js"],h:["Upload a lecture, get a full practice exam","Interactive study challenges","Progress charts with Chart.js"],l:"https://github.com/moustafa55-6/examgeniusd"},
+  {c:"ai",s:"In progress",n:"EDUBRIDGE Student Housing",d:"Bilingual (Arabic and English) marketplace that helps international students find accommodation in Malaysia.",t:["React","Flask","PostgreSQL"],h:["Arabic and English interface","Built in stages, with a review at each step"]},
   {c:"ai",n:"MedAssist",d:"Medical web app on a Semantic Web stack: Flask, SQLite, an RDF/OWL ontology and SPARQL queries.",t:["Flask","SQLite","RDF","OWL","SPARQL"],h:["Medical knowledge modelled as an OWL ontology","SPARQL queries behind the app"],l:"https://github.com/moustafa55-6/TSW6223-Semantic-MedAssist"},
   {c:"ai",n:"Smart Glasses for the Visually Impaired",d:"Prototype of assistive smart glasses for blind and low-vision users. In development as a possible final-year project.",t:["AI","Computer Vision","Prototype"],h:["Assistive technology for daily independence","Possible final-year project"]},
   {c:"ai",n:"Heart Kitchen",d:"Recipe and diet-assistant website built for my father, with a simple interface and emergency family contacts.",t:["HTML","CSS","JavaScript"],h:["Designed for a real user: my father","Emergency contacts one tap away"],l:"https://github.com/moustafa55-6/heart-kitchen"},
@@ -334,14 +435,26 @@ en:{
  certs:["Google Analytics Certification","Microsoft Learn: AI Fundamentals","Linguaskill English Proficiency","AI courses on Edraak"]
 },
 ar:{
- ui:{nav:["نبذة","المشاريع","المهارات","الخبرات","تواصل"],status:"متاح للتدريب من سبتمبر 2027",
+ ui:{nav:["نبذة","خدماتي","المشاريع","المهارات","الخبرات","تواصل"],status:"متاح للتدريب من سبتمبر 2027",
   roles:["طالب ذكاء اصطناعي في MMU","مطوّر مواقع وواجهات ويب","مطوّر ويب دلالي","مؤسس EDUBRIDGE","مستشار تعليمي"],
   bio:"طالب سنة ثالثة في تخصص الذكاء الاصطناعي بجامعة ملتميديا (MMU) في ماليزيا. أبني تطبيقات ويب مدعومة بالذكاء الاصطناعي ونماذج أولية سريعة وصفحات هبوط عصرية، وأسست EDUBRIDGE لمساعدة الطلاب الدوليين على الدراسة في ماليزيا.",
   cta1:"استكشف أعمالي",cta2:"تواصل معي",about:"نبذة عني",projects:"أبرز المشاريع",pSub:"اضغط على أي بطاقة لعرض التفاصيل.",skills:"المهارات والأدوات",exp:"الخبرات والعمل الحر",contact:"تواصل",
   aT:"أبني أدوات تجعل التعلّم والحياة اليومية أسهل",aP:"أعمل عند التقاء الذكاء الاصطناعي بمنتجات الويب العملية: مولّد اختبارات للطلاب، وتطبيق طبي بالويب الدلالي، ونظارات ذكية لمساعدة ضعاف البصر. وخارج الجامعة أدير EDUBRIDGE وأنفّذ مشاريع مستقلة لمواقع سريعة بمساعدة الذكاء الاصطناعي.",
   vals:[["سرعة التنفيذ","نموذج أولي خلال أيام ثم تحسين"],["مستخدمون حقيقيون","طلاب ومرضى وعائلة"],["ثنائي اللغة","منتجات بالعربية والإنجليزية"]],
   eduT:"بكالوريوس علوم الحاسوب (مرتبة الشرف) في الذكاء الاصطناعي",eduU:"جامعة ملتميديا (MMU)، ملقا، ماليزيا",eduL:"التقدّم في الدراسة",eduR:"السنة 3 ← 2028",
-  stats:[[3,"","سنة في دراسة الذكاء الاصطناعي"],[26,"+","جامعة شريكة"],[40,"","ورقة بحثية"],[14,"","مشروعًا"]],
+  stats:[[3,"","سنة في دراسة الذكاء الاصطناعي"],[26,"+","جامعة شريكة"],[40,"","ورقة بحثية"],[15,"","مشروعًا ونموذجًا أوليًا"]],
+  srvT:"ماذا أقدّم",srvSub:"أربع طرق أستطيع مساعدتك بها.",
+  srv:[["تطبيقات ويب بالذكاء الاصطناعي","أبني تطبيقات ويب يقوم فيها الذكاء الاصطناعي بالمهمة الصعبة: مولّد اختبارات، مساعد غذائي، أدوات طبية.","Python · Flask · React · OpenAI","chip"],
+   ["بدون كود ونماذج أولية سريعة","تتحول فكرتك إلى نموذج تفاعلي خلال أيام، فتجرّبها قبل أن تقضي شهورًا في بنائها.","Figma · Google Stitch · Canva","bolt"],
+   ["صفحات هبوط وتصميم واجهات","صفحات نظيفة وسريعة تشرح منتجك بوضوح وتعمل بشكل ممتاز على الهاتف.","HTML · CSS · JavaScript","layout"],
+   ["الدراسة في ماليزيا","مساعدة الطلاب الدوليين في القبول والسكن والفحص الطبي في أكثر من 26 جامعة.","EDUBRIDGE","cap"]],
+  stepsT:"طريقة عملي",
+  steps:[["أفهم","نتحدث عن من سيستخدمه وأي مشكلة سيحلّها."],["أصمّم نموذجًا","تحصل على نسخة تفاعلية خلال أيام لترى شيئًا حقيقيًا وتعطي رأيك."],["أبني","أحوّل أفضل نسخة إلى كود يعمل."],["أحسّن","ملاحظات وإصلاحات وتلميع حتى يصبح كما تريد."]],
+  roadT:"إلى أين أتجه",
+  road:[["الآن","السنة الثالثة، ذكاء اصطناعي في MMU"],["سبتمبر 2027","تدريب 3 أشهر في الذكاء الاصطناعي / هندسة البرمجيات"],["2028","التخرج"]],
+  wK:"// أهلًا وسهلًا",wT:"مرحبًا، أنا مصطفى.",wP:"أنا طالب ذكاء اصطناعي، وأبني تطبيقات ويب. هذا الموقع تفاعلي، وهكذا تستكشفه:",
+  wTips:[[">_","جرّب الترمنال","اكتب help أو projects أو contact."],["▣","افتح بطاقة مشروع","شوف التفاصيل والأدوات والروابط."],["A/ع","بدّل اللغة","عربي وإنجليزي في أي وقت."],["◐","غيّر المظهر","داكن أو فاتح، كما تفضّل."]],
+  wGo:"ادخل للموقع",wLang:"English",
   big:"عندك فكرة أو مشروع أو فرصة تدريب؟ <em>خلّينا نبنيها.</em>",foot:"© 2026 مصطفى الشيخ علي · ملقا، ماليزيا",egg:"اضغط <kbd>/</kbd> لفتح الترمنال",
   cats:{all:"الكل",ai:"ذكاء اصطناعي وويب",sys:"أنظمة وألعاب",res:"أبحاث وتصميم"},view:"عرض على GitHub",open:"عرض التفاصيل ←",stack:"التقنيات",hl:"أبرز النقاط",feat:"مميز",
   hints:["help","whoami","projects","skills","contact"],
@@ -349,6 +462,7 @@ ar:{
    who:"Mostafa Alshikh Ali — 3rd-year AI student at MMU Melaka. Builds AI web apps, founded EDUBRIDGE.",edu:"EDUBRIDGE helps international students get into 26+ Malaysian universities: admissions, housing, medical checks.",go:"Opening contact section…"}},
  projects:[
   {c:"ai",f:1,n:"ExamGenius AI",d:"منصة ويب تحوّل المحاضرات الجامعية إلى اختبارات تدريبية وتحديات دراسية تفاعلية.",t:["React","Tailwind","Flask","SQLite","OpenAI","Chart.js"],h:["ارفع محاضرة واحصل على اختبار تدريبي كامل","تحديات دراسية تفاعلية","رسوم بيانية للتقدّم عبر Chart.js"],l:"https://github.com/moustafa55-6/examgeniusd"},
+  {c:"ai",s:"قيد التطوير",n:"EDUBRIDGE للسكن الطلابي",d:"منصة ثنائية اللغة (عربي وإنجليزي) تساعد الطلاب الدوليين على إيجاد سكن في ماليزيا.",t:["React","Flask","PostgreSQL"],h:["واجهة بالعربية والإنجليزية","بناء على مراحل مع مراجعة في كل مرحلة"]},
   {c:"ai",n:"MedAssist",d:"تطبيق ويب طبي مبني على الويب الدلالي: Flask وSQLite وأنطولوجيا RDF/OWL مع استعلامات SPARQL.",t:["Flask","SQLite","RDF","OWL","SPARQL"],h:["المعرفة الطبية ممثّلة كأنطولوجيا OWL","استعلامات SPARQL خلف التطبيق"],l:"https://github.com/moustafa55-6/TSW6223-Semantic-MedAssist"},
   {c:"ai",n:"نظارات ذكية لضعاف البصر",d:"نموذج أولي لنظارات ذكية مساعدة للمكفوفين وضعاف البصر، قيد التطوير كمشروع تخرج محتمل.",t:["AI","رؤية حاسوبية","نموذج أولي"],h:["تقنية مساعدة للاستقلالية اليومية","مشروع تخرج محتمل"]},
   {c:"ai",n:"مطبخ القلب",d:"موقع وصفات ومساعد غذائي بنيته لوالدي، بواجهة بسيطة وبيانات تواصل للطوارئ العائلية.",t:["HTML","CSS","JavaScript"],h:["مصمم لمستخدم حقيقي: والدي","أرقام الطوارئ بضغطة واحدة"],l:"https://github.com/moustafa55-6/heart-kitchen"},
@@ -385,6 +499,51 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function theme(){var r=document.documentElement;return r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}
 
+/* ---------- icons, generated covers, avatar ---------- */
+var P={
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 14l2 2 3.5-4"/>',
+ house:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+ pulse:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+ glasses:'<circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 14h3M3.5 14L5 7M20.5 14L19 7"/>',
+ bowl:'<path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 7c0-1.5 1.5-1.5 1.5-3M14 7c0-1.5 1.5-1.5 1.5-3"/>',
+ wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/>',
+ apple:'<path d="M12 7c-2-2-7-1-7 4 0 5 3 9 5 9 1 0 1.2-.5 2-.5s1 .5 2 .5c2 0 5-4 5-9 0-5-5-6-7-4z"/><path d="M12 7c0-2 1-3.5 3-4"/>',
+ bars:'<path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/>',
+ game:'<rect x="2.5" y="8" width="19" height="9" rx="4.5"/><path d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 13.5h.01"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
+ db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+ term:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 16h5"/>',
+ papers:'<path d="M8 3h10v14H8z"/><path d="M5 7v14h10"/><path d="M11 8h4M11 11h4"/>',
+ flame:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 .3 1.5 1 2 2 2 0-3-1-5 1-8z"/>',
+ poster:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ chip:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+ bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+ layout:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>',
+ cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>'
+};
+var IC=["doc","house","pulse","glasses","bowl","wallet","apple","bars","game","table","db","term","papers","flame","poster"];
+var PAL={ai:["#F5B83D","#38BDF8"],sys:["#34D399","#60A5FA"],res:["#FB7185","#A78BFA"]};
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rnd(a){return function(){a=Math.imul(a^a>>>15,2246822519)+1013904223|0;return((a>>>0)%10000)/10000}}
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function cover(p,i,big){
+ var en=D.en.projects[i],pal=PAL[p.c],r=rnd(hash(en.n)),id="cg"+i+(big?"b":""),s="",k,j;
+ s+='<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+pal[0]+'" stop-opacity=".32"/><stop offset="1" stop-color="'+pal[1]+'" stop-opacity=".2"/></linearGradient></defs><rect width="400" height="200" fill="url(#'+id+')"/>';
+ if(p.c==="ai"){var n=[];for(k=0;k<18;k++)n.push([r()*400,r()*200,r()*2.5+1.5]);
+  for(k=0;k<n.length;k++)for(j=k+1;j<n.length;j++){var dx=n[k][0]-n[j][0],dy=n[k][1]-n[j][1];if(dx*dx+dy*dy<8200)s+='<line x1="'+n[k][0].toFixed(1)+'" y1="'+n[k][1].toFixed(1)+'" x2="'+n[j][0].toFixed(1)+'" y2="'+n[j][1].toFixed(1)+'" stroke="'+pal[1]+'" stroke-opacity=".45"/>'}
+  n.forEach(function(q){s+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+q[2].toFixed(1)+'" fill="'+pal[0]+'"/>'})}
+ else if(p.c==="sys"){for(k=0;k<=16;k++)s+='<path d="M'+k*25+' 0V200" stroke="'+pal[1]+'" stroke-opacity=".16"/>';for(k=0;k<=8;k++)s+='<path d="M0 '+k*25+'H400" stroke="'+pal[1]+'" stroke-opacity=".16"/>';
+  for(k=0;k<14;k++)s+='<rect x="'+(Math.floor(r()*16)*25+3)+'" y="'+(Math.floor(r()*8)*25+3)+'" width="19" height="19" rx="3" fill="'+(k%3?pal[1]:pal[0])+'" fill-opacity="'+(.2+r()*.35).toFixed(2)+'"/>'}
+ else{var cx=250+r()*100,cy=40+r()*120;for(k=1;k<=7;k++)s+='<circle cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" r="'+k*26+'" fill="none" stroke="'+pal[k%2]+'" stroke-opacity="'+(.5-k*.05).toFixed(2)+'"/>';
+  for(k=0;k<16;k++)s+='<circle cx="'+(r()*400).toFixed(0)+'" cy="'+(r()*200).toFixed(0)+'" r="2.2" fill="'+pal[k%2]+'"/>'}
+ s+='<text x="388" y="184" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="70" font-weight="700" fill="'+pal[0]+'" fill-opacity=".16">'+(i<9?"0":"")+(i+1)+'</text>';
+ s+='<rect x="32" y="68" width="64" height="64" rx="18" style="fill:var(--surface)" stroke="'+pal[0]+'" stroke-opacity=".7"/><g transform="translate(46 82) scale(1.5)" fill="none" stroke="'+pal[0]+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+P[IC[i]]+'</g></svg>';
+ return '<div class="cv">'+s+(CONFIG.shots?'<img data-fb loading="lazy" alt="" src="shots/'+slug(en.n)+'.jpg">':'')+'</div>';
+}
+function avatar(sz){return '<span class="av" style="--sz:'+sz+'px"><b>M</b>'+(CONFIG.photo?'<img data-fb alt="Mostafa" src="'+esc(CONFIG.photo)+'">':'')+'</span>'}
+function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+P[k]+'</svg>'}
+document.addEventListener("error",function(e){if(e.target.tagName==="IMG"&&e.target.hasAttribute("data-fb"))e.target.remove()},true);
+
 /* ---------- render ---------- */
 function render(){
  var L=D[lang],u=L.ui,r=document.documentElement;
@@ -392,7 +551,7 @@ function render(){
  document.title=lang==="ar"?"مصطفى الشيخ علي":"Mostafa Alshikh Ali";
  $("langBtn").textContent=lang==="ar"?"EN":"عربي";
  $("themeBtn").textContent=theme()==="dark"?"☾":"☀";
- var ids=["about","projects","skills","experience","contact"];
+ var ids=["about","services","projects","skills","experience","contact"];
  $("nav").innerHTML=ids.map(function(id,i){return '<a href="#'+id+'" data-s="'+id+'">'+u.nav[i]+'</a>'}).join("");
  $("status").textContent=u.status;
  $("hName").innerHTML=lang==="ar"?'<span class="scr">مصطفى</span> <em>الشيخ علي</em>':'<span class="scr">Mostafa</span> <em>Alshikh Ali</em>';
@@ -418,18 +577,27 @@ function render(){
  $("ct").innerHTML=items.map(function(i){return '<a href="'+esc(i[2])+'" target="_blank" rel="noopener"><span><small>'+labels[lang][i[0]]+'</small><b dir="auto">'+esc(i[1])+'</b></span></a>'}).join("");
  $("foot").textContent=u.foot;$("egg").innerHTML=FINE?u.egg:"";
  $("hints").innerHTML=u.hints.map(function(h){return '<button type="button" data-h="'+h+'">'+h+'</button>'}).join("");
+ $("avH").innerHTML=avatar(64);$("wAv").innerHTML=avatar(72);
+ $("t-srv").textContent=u.srvT;$("srvSub").textContent=u.srvSub;
+ $("srv").innerHTML=u.srv.map(function(c){return '<div class="card rv"><div class="ico">'+icon(c[3])+'</div><h3>'+c[0]+'</h3><p>'+c[1]+'</p><small dir="ltr">'+c[2]+'</small></div>'}).join("");
+ $("steps").innerHTML='<h3 class="st">'+u.stepsT+'</h3>'+u.steps.map(function(x){return '<div class="step rv"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("");
+ $("roadT").textContent=u.roadT;
+ $("road").innerHTML=u.road.map(function(x){return '<div class="rd"><i></i><div><b>'+x[0]+'</b><span>'+x[1]+'</span></div></div>'}).join("");
+ $("wK").textContent=u.wK;$("wT").textContent=u.wT;$("wP").textContent=u.wP;$("wGo").textContent=u.wGo;$("wLang").textContent=u.wLang;
+ $("wTips").innerHTML=u.wTips.map(function(x){return '<li><i>'+x[0]+'</i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></li>'}).join("");
+ $("helpBtn").setAttribute("aria-label",lang==="ar"?"دليل الموقع":"Site guide");
  bindMag();
 }
 function drawGrid(){
  var L=D[lang],u=L.ui,n=0;
  $("grid").innerHTML=L.projects.map(function(p,i){return [p,i]}).filter(function(x){return cat==="all"||x[0].c===cat}).map(function(x){var p=x[0];n++;
-  return '<button class="pc'+(p.f&&cat==="all"?' feat':'')+'" data-i="'+x[1]+'" style="animation-delay:'+(n*45)+'ms"><div class="top"><span>'+(n<10?"0":"")+n+' · '+u.cats[p.c]+'</span>'+(p.f?'<em>★ '+u.feat+'</em>':'')+'</div><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><div class="tags">'+p.t.map(function(t){return '<span>'+esc(t)+'</span>'}).join("")+'</div><span class="more">'+u.open+'</span></button>'}).join("");
+  return '<button class="pc'+(p.f&&cat==="all"?' feat':'')+'" data-i="'+x[1]+'" style="animation-delay:'+(n*45)+'ms">'+cover(p,x[1])+'<div class="top"><span>'+(n<10?"0":"")+n+' · '+u.cats[p.c]+'</span>'+(p.s?'<em class="wip">● '+esc(p.s)+'</em>':p.f?'<em>★ '+u.feat+'</em>':'')+'</div><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><div class="tags">'+p.t.map(function(t){return '<span>'+esc(t)+'</span>'}).join("")+'</div><span class="more">'+u.open+'</span></button>'}).join("");
 }
 
 /* ---------- project dialog ---------- */
 function openP(i){
  var L=D[lang],u=L.ui,p=L.projects[i],d=$("dlg");
- $("dC").textContent=u.cats[p.c];$("dT").textContent=p.n;
+ $("dC").textContent=u.cats[p.c]+(p.s?" · "+p.s:"");$("dT").textContent=p.n;$("dCv").innerHTML=cover(p,i,1);
  $("dB").innerHTML='<p>'+esc(p.d)+'</p><h4>'+u.hl+'</h4><ul>'+p.h.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul><h4>'+u.stack+'</h4><div class="tags">'+p.t.map(function(t){return '<span>'+esc(t)+'</span>'}).join("")+'</div>'+(p.l?'<a class="btn p" href="'+p.l+'" target="_blank" rel="noopener">'+u.view+' ↗</a>':'');
  if(d.showModal)d.showModal();else d.setAttribute("open","");
 }
@@ -463,7 +631,7 @@ function bindMag(){if(!FINE||RM)return;document.querySelectorAll(".mag").forEach
  b.addEventListener("pointerleave",function(){b.style.transform=""})})}
 
 /* scroll progress + active nav */
-var secs=["about","projects","skills","experience","contact"];
+var secs=["about","services","projects","skills","experience","contact"];
 addEventListener("scroll",function(){var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);$("progress").style.transform="scaleX("+p+")";
  var cur="";secs.forEach(function(s){var el=$(s);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=s});
  document.querySelectorAll(".nav nav a").forEach(function(a){a.classList.toggle("on",a.dataset.s===cur)})},{passive:true});
@@ -483,6 +651,14 @@ document.addEventListener("pointerover",function(e){var s=e.target.closest&&e.ta
 /* counters */
 function countUp(){if(RM)return;document.querySelectorAll(".cnt").forEach(function(el){var n=+el.dataset.n,t0=performance.now();
  (function f(t){var k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
+
+/* ---------- welcome guide ---------- */
+function showWelcome(){var w=$("welcome");w.hidden=false;w.classList.remove("out");document.body.style.overflow="hidden";setTimeout(function(){$("wGo").focus()},50)}
+function closeWelcome(){var w=$("welcome");store("pf-seen","1");w.classList.add("out");document.body.style.overflow="";setTimeout(function(){w.hidden=true},450);countUp()}
+$("wGo").onclick=closeWelcome;
+$("wLang").onclick=function(){lang=lang==="ar"?"en":"ar";store("pf-lang",lang);render()};
+$("helpBtn").onclick=showWelcome;
+addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("welcome").hidden)closeWelcome()});
 
 /* ---------- terminal ---------- */
 var out=$("out");
@@ -542,7 +718,8 @@ function boot(){line('<span class="c">// '+D[lang].ui.t.welcome+'</span>');
 /* ---------- init ---------- */
 (function(){var l=store("pf-lang"),t=store("pf-theme");lang=(l==="ar"||l==="en")?l:CONFIG.defaultLang;if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);
  else if(!matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark");
- render();countUp();boot()})();
+ render();countUp();boot();if(!store("pf-seen"))showWelcome();
+ document.querySelectorAll("img[data-fb]").forEach(function(im){if(im.complete&&im.naturalWidth===0)im.remove()})})();
 </script>
 </body>
 </html>
